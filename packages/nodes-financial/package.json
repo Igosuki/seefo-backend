@@ -1,0 +1,46 @@
+{
+  "name": "@financial-graph/nodes-financial",
+  "version": "0.1.0",
+  "description": "Custom n8n nodes for financial data processing",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && cp package.json dist/ && cp -r nodes dist/ && cp -r credentials dist/",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint nodes credentials --ext .ts"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/GoogleDriveApi.credentials.js",
+      "dist/credentials/NotionApi.credentials.js",
+      "dist/credentials/QuickBooksApi.credentials.js",
+      "dist/credentials/BankingApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/GoogleDrive/GoogleDriveFinancial.node.js",
+      "dist/nodes/Notion/NotionFinancial.node.js",
+      "dist/nodes/QuickBooks/QuickBooksFinancial.node.js",
+      "dist/nodes/Banking/BankingFinancial.node.js",
+      "dist/nodes/DocumentProcessor/DocumentProcessor.node.js",
+      "dist/nodes/GraphDatabase/GraphDatabase.node.js"
+    ]
+  },
+  "keywords": [
+    "n8n",
+    "n8n-node",
+    "financial",
+    "workflows"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "n8n-workflow": "^1.25.0",
+    "typescript": "^5.3.3",
+    "@typescript-eslint/eslint-plugin": "^6.17.0",
+    "@typescript-eslint/parser": "^6.17.0",
+    "eslint": "^8.56.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
